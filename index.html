@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF6F2">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pocket 4 手册">
+<link rel="manifest" href="manifest.webmanifest">
+<title>口袋里的第一台相机 · Pocket 4 零基础手册</title>
+<meta name="description" content="DJI Osmo Pocket 4 零基础友好手册：开机、手势、场景配方、固件新玩法、速查卡。">
+<style>
+:root{
+  --coral:#E8552F;
+  --coral-dark:#C23E1B;
+  --coral-soft:#FFF1EA;
+  --coral-line:#F6D3C6;
+  --ink:#221E1B;
+  --muted:#6C6058;
+  --bg:#FAF6F2;
+  --card:#FFFFFF;
+  --line:#EDE2DA;
+  --amber:#A8620E;
+  --amber-soft:#FFF6E6;
+  --green:#2E7A55;
+  --green-soft:#EDF7F1;
+  --radius:20px;
+  --shadow:0 2px 4px rgba(34,30,27,.04), 0 12px 32px rgba(34,30,27,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:86px}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;
+  font-size:16.5px; line-height:1.85; -webkit-font-smoothing:antialiased;
+}
+img,svg{max-width:100%}
+a{color:var(--coral-dark); text-decoration:none; border-bottom:1px solid var(--coral-line)}
+a:hover{border-bottom-color:var(--coral)}
+h1,h2,h3,h4{line-height:1.3; margin:0}
+p{margin:.55em 0}
+strong{color:var(--coral-dark); font-weight:700}
+code{background:var(--coral-soft); color:var(--coral-dark); border-radius:6px; padding:1px 6px; font-size:.92em}
+
+/* ---------- 顶部 ---------- */
+.progress{position:fixed; inset:0 auto auto 0; height:3px; width:0; background:var(--coral); z-index:60; transition:width .1s linear}
+.topbar{
+  position:sticky; top:0; z-index:50; backdrop-filter:saturate(1.4) blur(14px);
+  background:rgba(250,246,242,.86); border-bottom:1px solid var(--line);
+}
+.topbar-in{max-width:1180px; margin:auto; padding:0 24px; height:66px; display:flex; align-items:center; gap:18px}
+.brand{display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.01em; border:0}
+.brand .dot{width:10px; height:10px; border-radius:50%; background:var(--coral); box-shadow:0 0 0 4px var(--coral-soft)}
+.brand small{display:block; font-weight:500; font-size:11px; color:var(--muted); letter-spacing:.16em}
+.brand-s{display:none; font-weight:800}
+.top-actions{margin-left:auto; display:flex; gap:10px; align-items:center}
+.btn{
+  display:inline-flex; align-items:center; gap:7px; border:1px solid var(--line); background:#fff;
+  color:var(--ink); padding:8px 14px; border-radius:999px; font-size:13.5px; font-weight:600;
+  cursor:pointer; border-bottom:1px solid var(--line); transition:.18s;
+}
+.btn:hover{border-color:var(--coral-line); background:var(--coral-soft); transform:translateY(-1px)}
+.btn.primary{background:var(--coral); border-color:var(--coral); color:#fff}
+.btn.primary:hover{background:var(--coral-dark); border-color:var(--coral-dark)}
+
+/* ---------- 封面 ---------- */
+.hero{max-width:1180px; margin:0 auto; padding:64px 24px 28px; display:grid; grid-template-columns:1.15fr .85fr; gap:48px; align-items:center}
+.kicker{font-size:11.5px; letter-spacing:.3em; color:var(--coral); font-weight:800}
+.hero h1{font-size:clamp(38px,6vw,64px); font-weight:850; letter-spacing:-.02em; margin:14px 0 10px}
+.hero h1 em{font-style:normal; color:var(--coral); position:relative; white-space:nowrap}
+.hero .lede{font-size:18px; color:var(--muted); max-width:30em}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:22px}
+.chip{background:#fff; border:1px solid var(--line); color:var(--muted); font-size:12.5px; padding:5px 12px; border-radius:999px}
+.chip b{color:var(--ink)}
+.hero-cta{display:flex; flex-wrap:wrap; gap:10px; margin-top:26px}
+.hero-art{position:relative; display:flex; justify-content:center}
+.hero-art .blob{position:absolute; inset:6% 4% 10% 8%; background:radial-gradient(60% 60% at 50% 40%, #FFE3D7 0%, #FFF4EE 55%, transparent 78%); border-radius:50%; filter:blur(2px)}
+.hero-art svg{position:relative; width:min(360px,100%); height:auto}
+
+/* ---------- 布局 ---------- */
+.wrap{max-width:1180px; margin:0 auto; padding:0 24px 80px; display:grid; grid-template-columns:236px minmax(0,1fr); gap:60px; align-items:start}
+.toc{position:sticky; top:92px; font-size:13.5px; padding-top:8px}
+.mobile-toc{display:none}
+.toc-title{font-size:11px; letter-spacing:.22em; color:var(--muted); margin:0 0 12px 12px}
+.toc a{display:flex; gap:10px; align-items:baseline; padding:7px 12px; border-radius:11px; color:var(--muted); border:0; transition:.15s}
+.toc a span{font-variant-numeric:tabular-nums; font-size:11px; color:#B9A9A0; font-weight:700}
+.toc a:hover{background:#fff; color:var(--ink)}
+.toc a.active{background:var(--coral-soft); color:var(--coral-dark); font-weight:700}
+.toc a.active span{color:var(--coral)}
+.toc a.sub{padding-left:26px; font-size:12.5px; opacity:.9}
+.toc a.sub span{font-size:10.5px}
+main{min-width:0}
+
+/* ---------- 通用块 ---------- */
+section{padding:54px 0 6px; border-top:1px dashed var(--line)}
+section:first-of-type{border-top:0; padding-top:8px}
+.sec-head{display:flex; align-items:flex-start; gap:16px; margin-bottom:8px}
+.sec-num{
+  flex:0 0 auto; font-size:13px; font-weight:800; color:var(--coral);
+  background:var(--coral-soft); border:1px solid var(--coral-line);
+  width:40px; height:40px; border-radius:13px; display:grid; place-items:center; margin-top:6px;
+}
+.sec-head h2{font-size:clamp(24px,3.4vw,32px); font-weight:850; letter-spacing:-.01em}
+.sec-head .sub{color:var(--muted); font-size:14.5px; margin-top:2px}
+.lead{font-size:17px; color:#4A423C}
+
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:24px; box-shadow:var(--shadow)}
+.grid{display:grid; gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1023px){
+  .hero{grid-template-columns:1fr; gap:26px; padding-top:40px}
+  .wrap{display:block; padding-bottom:60px}
+  .toc{display:none}
+  .mobile-toc{display:block; background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px 16px}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  body{font-size:16px}
+  .hero-art svg{width:min(220px,70%)}
+  .hero{padding-top:28px; gap:14px}
+  .topbar-in{height:60px; padding:0 16px}
+  .brand small{display:none}
+  .brand-t{display:none}
+  .brand-s{display:block}
+  .btn{padding:7px 11px; font-size:12.5px}
+  .top-actions{gap:6px}
+  .wrap,.hero{padding-left:16px; padding-right:16px}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .card{padding:18px; border-radius:16px}
+  .swipe{display:block}
+  .hero h1{font-size:40px}
+}
+
+/* 小块 */
+.tip{background:var(--coral-soft); border:1px solid var(--coral-line); border-left:5px solid var(--coral); border-radius:14px; padding:14px 18px; font-size:14.5px; color:#5A4840}
+.tip b{color:var(--coral-dark)}
+.note{font-size:13.5px; color:var(--muted)}
+.pill{display:inline-block; background:#fff; border:1px solid var(--line); border-radius:8px; padding:2px 9px; font-size:13px; font-variant-numeric:tabular-nums; color:var(--ink); white-space:nowrap}
+.pill-row{display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 4px}
+.label{font-size:11px; letter-spacing:.18em; color:var(--muted); font-weight:700}
+
+/* 三步 */
+.steps{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+.step{position:relative; background:#fff; border:1px solid var(--line); border-radius:18px; padding:22px 20px 18px; box-shadow:var(--shadow)}
+.step .n{font-size:34px; font-weight:850; color:var(--coral-line); line-height:1; font-variant-numeric:tabular-nums}
+.step h3{font-size:18px; margin:8px 0 6px}
+.step p{margin:0; color:var(--muted); font-size:14.5px}
+
+/* 规格 */
+.spec{background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px 18px}
+.spec .k{font-size:12px; color:var(--muted); letter-spacing:.04em}
+.spec .v{font-weight:750; font-size:16px; margin-top:2px}
+.spec .d{font-size:13.5px; color:var(--muted); margin-top:4px; line-height:1.6}
+
+/* 清单 */
+.checklist{display:grid; gap:10px}
+.check{
+  display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:start;
+  background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 16px;
+  cursor:pointer; transition:.18s; user-select:none;
+}
+.check:hover{border-color:var(--coral-line); transform:translateY(-1px)}
+.check input{position:absolute; opacity:0; pointer-events:none}
+.check .box{
+  width:22px; height:22px; border-radius:7px; border:2px solid #D9C9C0; margin-top:3px;
+  display:grid; place-items:center; transition:.18s; flex:0 0 auto;
+}
+.check .box::after{content:""; width:10px; height:6px; border-left:2.5px solid #fff; border-bottom:2.5px solid #fff; transform:rotate(-45deg) scale(.4); opacity:0; transition:.18s}
+.check input:checked + .box{background:var(--green); border-color:var(--green)}
+.check input:checked + .box::after{opacity:1; transform:rotate(-45deg) scale(1)}
+.check .txt{display:block}
+.check .t{display:block; font-weight:700; font-size:15.5px}
+.check .d{display:block; color:var(--muted); font-size:13.5px; line-height:1.65; margin-top:2px}
+.check input:checked ~ .txt .t{color:#9C918A; text-decoration:line-through}
+.bar{height:8px; background:#EFE5DE; border-radius:99px; overflow:hidden; margin:12px 0 6px}
+.bar i{display:block; height:100%; width:0; background:linear-gradient(90deg,#F08A62,var(--coral)); border-radius:99px; transition:width .3s}
+
+/* 场景卡 */
+.scene{position:relative; background:#fff; border:1px solid var(--line); border-radius:22px; padding:24px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:8px}
+.scene-head{display:flex; align-items:center; gap:12px; padding-right:34px}
+.scene-ico{width:44px; height:44px; border-radius:14px; display:grid; place-items:center; background:var(--coral-soft); font-size:21px; flex:0 0 auto}
+.scene h3{font-size:20px; font-weight:800}
+.scene .goal{font-size:14px; color:var(--muted); margin:0}
+.scene ul{margin:6px 0 0; padding-left:18px}
+.scene li{margin:4px 0; font-size:15px; line-height:1.75}
+.quote{
+  margin:10px 0 4px; padding:12px 16px; background:#FFF8F4; border-left:4px solid var(--coral);
+  border-radius:0 12px 12px 0; font-weight:750; font-size:15.5px; color:#4A3B35;
+}
+.warn{margin-top:6px; background:var(--amber-soft); border:1px solid #F3E0BC; color:#71500F; border-radius:12px; padding:10px 14px; font-size:13.5px; line-height:1.7}
+.warn b{color:var(--amber)}
+.copy{
+  position:absolute; top:16px; right:16px; border:1px solid var(--line); background:#fff; color:var(--muted);
+  font-size:11px; font-weight:600; padding:3px 9px; border-radius:999px; cursor:pointer; white-space:nowrap;
+  z-index:2;
+}
+.copy:hover{border-color:var(--coral-line); color:var(--coral-dark); background:var(--coral-soft)}
+
+/* 加分场景 */
+.mini{background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px 16px 14px; transition:.18s}
+.mini:hover{transform:translateY(-2px); box-shadow:var(--shadow); border-color:var(--coral-line)}
+.mini h4{font-size:15.5px; font-weight:750; display:flex; gap:8px; align-items:center}
+.mini p{margin:4px 0 0; font-size:13.5px; color:var(--muted); line-height:1.65}
+.mini .set{margin-top:8px; font-size:12px; color:var(--coral-dark); background:var(--coral-soft); display:inline-block; padding:2px 8px; border-radius:6px}
+
+/* 时间线 */
+.timeline{position:relative; display:grid; gap:16px; margin-left:6px; padding-left:24px; border-left:2px dashed var(--coral-line)}
+.tl{position:relative; background:#fff; border:1px solid var(--line); border-radius:16px; padding:18px 20px}
+.tl::before{content:""; position:absolute; left:-33px; top:24px; width:14px; height:14px; border-radius:50%; background:var(--coral); box-shadow:0 0 0 4px var(--coral-soft)}
+.tl .when{font-size:12px; font-weight:800; color:var(--coral); letter-spacing:.06em}
+.tl h4{font-size:17px; margin:4px 0 8px}
+.tl ul{margin:0; padding-left:18px}
+.tl li{font-size:14px; margin:3px 0; color:#4A423C}
+
+/* 表格 */
+.table-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:16px; background:#fff; -webkit-overflow-scrolling:touch}
+.swipe{display:none; margin:0 0 6px; font-size:12px; color:var(--muted)}
+table{border-collapse:collapse; width:100%; font-size:14px; min-width:560px}
+th{background:var(--coral); color:#fff; text-align:left; font-weight:700; padding:11px 14px; white-space:nowrap}
+td{padding:10px 14px; border-top:1px solid var(--line); vertical-align:top}
+tbody tr:nth-child(even){background:#FFFAF7}
+td b{font-weight:700}
+
+/* FAQ */
+details{background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 18px; margin-bottom:10px}
+details[open]{border-color:var(--coral-line); background:#FFFCFA}
+summary{cursor:pointer; font-weight:700; font-size:15px; list-style:none; display:flex; gap:12px; align-items:center; justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+"; width:24px; height:24px; border-radius:8px; background:var(--coral-soft); color:var(--coral-dark); display:grid; place-items:center; font-weight:800; flex:0 0 auto; transition:.2s}
+details[open] summary::after{content:"−"}
+details[open] summary{color:var(--coral-dark)}
+details p{margin:10px 0 2px; color:var(--muted); font-size:14.5px}
+
+/* 七天 */
+.plan{display:grid; gap:10px}
+.day{display:grid; grid-template-columns:auto 1fr auto; gap:14px; align-items:center; background:#fff; border:1px solid var(--line); border-radius:14px; padding:12px 16px; cursor:pointer}
+.day input{position:absolute; opacity:0; pointer-events:none}
+.day .dn{font-weight:850; color:var(--coral); font-size:13px; letter-spacing:.04em; width:52px}
+.day .dt{font-size:14.5px}
+.day .dt small{display:block; color:var(--muted); font-size:12.5px}
+.day .box{width:20px;height:20px;border-radius:6px;border:2px solid #D9C9C0;display:grid;place-items:center}
+.day .box::after{content:""; width:9px;height:5px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff; transform:rotate(-45deg) scale(.4); opacity:0}
+.day input:checked ~ .box{background:var(--green); border-color:var(--green)}
+.day input:checked ~ .box::after{opacity:1; transform:rotate(-45deg) scale(1)}
+.day input:checked ~ .dt{color:#9C918A; text-decoration:line-through}
+
+/* 图 */
+figure{margin:14px 0 18px; background:#fff; border:1px solid var(--line); border-radius:18px; padding:14px}
+figcaption{font-size:12.5px; color:var(--muted); text-align:center; margin-top:6px}
+svg .ink{fill:#2b2b2b}
+svg .coral{fill:#E8552F}
+svg .line{stroke:#2b2b2b; stroke-width:2.4; fill:none}
+svg .lead{stroke:#C9B8B0; stroke-width:1.4; fill:none; stroke-dasharray:5 4}
+svg .lbl{font-family:inherit; font-size:20px; fill:#2b2b2b}
+svg .sub{font-family:inherit; font-size:15px; fill:#8b7b74}
+svg .tiny{font-family:inherit; font-size:15px; fill:#fff}
+svg .arrow{stroke:#E8552F; stroke-width:7; fill:none; stroke-linecap:round}
+svg .grid{stroke:#E8552F; stroke-width:2; stroke-dasharray:7 6}
+svg .bg{fill:#F3EDE9; stroke:#C9B8B0; stroke-width:2}
+
+/* 页脚 */
+footer{border-top:1px solid var(--line); background:#fff; margin-top:40px}
+.foot-in{max-width:1180px; margin:auto; padding:36px 24px 60px; display:grid; grid-template-columns:1.4fr 1fr; gap:32px; font-size:13.5px; color:var(--muted)}
+@media(max-width:760px){.foot-in{grid-template-columns:1fr}}
+.foot-in h5{margin:0 0 8px; font-size:12px; letter-spacing:.18em; color:var(--ink)}
+.foot-in ul{margin:0; padding-left:18px}
+.foot-in li{margin:3px 0}
+
+.toast{
+  position:fixed; left:50%; bottom:26px; transform:translate(-50%,20px);
+  background:var(--ink); color:#fff; padding:10px 18px; border-radius:999px; font-size:13.5px;
+  opacity:0; pointer-events:none; transition:.25s; z-index:80;
+}
+.toast.show{opacity:1; transform:translate(-50%,0)}
+
+#toTop{
+  position:fixed; right:18px; bottom:18px; width:44px; height:44px; border-radius:50%;
+  border:1px solid var(--coral-line); background:#fff; color:var(--coral-dark); font-size:18px; font-weight:800;
+  box-shadow:0 8px 24px rgba(34,30,27,.14); cursor:pointer; opacity:0; pointer-events:none; transform:translateY(8px);
+  transition:.22s; z-index:70;
+}
+#toTop.show{opacity:1; pointer-events:auto; transform:none}
+#toTop:hover{background:var(--coral); color:#fff; border-color:var(--coral)}
+:focus-visible{outline:3px solid rgba(232,85,47,.35); outline-offset:2px; border-radius:6px}
+
+/* 打印 */
+@media print{
+  body{background:#fff; font-size:11pt}
+  .topbar,.toc,.progress,.copy,.toast,.hero-cta,.chips,.mobile-toc,#toTop{display:none !important}
+  .wrap{display:block; padding:0; max-width:none}
+  .hero{padding:0 0 10mm}
+  .hero-art{display:none}
+  section{page-break-inside:auto; padding-top:6mm}
+  .card,.scene,.mini,.tl,.step,.spec,.tip,.quote,.warn,.check,.day,figure,.table-wrap{page-break-inside:avoid; box-shadow:none}
+  a{color:#000; border:0}
+  h2,h3,h4{page-break-after:avoid}
+  .sec-head{page-break-after:avoid; page-break-inside:avoid}
+  section{padding-top:4mm}
+  .scene,.card{padding:6mm}
+  footer{page-break-before:avoid}
+}
+@media(max-width:640px){ .swipe{display:block} }
+@media(prefers-reduced-motion:reduce){*{transition:none !important; animation:none !important; scroll-behavior:auto !important}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top">
+      <span class="dot"></span>
+      <span class="brand-t">口袋里的第一台相机<small>DJI OSMO POCKET 4 · 零基础手册</small></span>
+      <span class="brand-s">Pocket 4 手册</span>
+    </a>
+    <div class="top-actions">
+      <a class="btn" href="Pocket4_零基础操作手册.pdf">PDF 版</a>
+      <button class="btn primary" onclick="window.print()">打印 / 存 PDF</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div>
+    <div class="kicker">DJI OSMO POCKET 4</div>
+    <h1>口袋里的<br><em>第一台相机</em></h1>
+    <p class="lede">写给 15 岁、第一次拿相机的你。不用背参数，不用懂原理——照着做，第一次出门就能拍出能发出去的片子。</p>
+    <div class="chips">
+      <span class="chip"><b>6</b> 大主场景</span>
+      <span class="chip"><b>9</b> 个加分场景</span>
+      <span class="chip"><b>3</b> 张示意图</span>
+      <span class="chip">2026 固件新玩法</span>
+    </div>
+    <div class="hero-cta">
+      <a class="btn primary" href="#start">30 秒上手 →</a>
+      <a class="btn" href="#scenes">直接看场景配方</a>
+    </div>
+  </div>
+  <div class="hero-art">
+    <div class="blob"></div>
+    <svg viewBox="0 0 360 470" xmlns="http://www.w3.org/2000/svg" aria-label="Pocket 4 示意图">
+      <rect x="105" y="150" width="150" height="290" rx="30" fill="#FFFFFF" stroke="#2b2b2b" stroke-width="3"/>
+      <rect x="168" y="118" width="24" height="44" rx="8" fill="#E7DAD3" stroke="#2b2b2b" stroke-width="2.4"/>
+      <rect x="120" y="62" width="120" height="64" rx="16" fill="#F4E9E3" stroke="#2b2b2b" stroke-width="3"/>
+      <circle cx="180" cy="94" r="20" fill="#2b2b2b"/>
+      <circle cx="180" cy="94" r="11" fill="#5B6B7A"/>
+      <circle cx="175" cy="89" r="3.6" fill="#CFE3F5"/>
+      <rect x="123" y="196" width="114" height="150" rx="9" fill="#1F1F1F"/>
+      <text x="180" y="276" text-anchor="middle" font-size="13" fill="#8A8A8A" font-family="sans-serif">取景画面</text>
+      <circle cx="150" cy="392" r="21" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+      <circle cx="150" cy="392" r="9" fill="#2b2b2b"/>
+      <circle cx="212" cy="382" r="13" fill="#FFF1EA" stroke="#2b2b2b" stroke-width="2.4"/>
+      <text x="212" y="387" text-anchor="middle" font-size="13" font-weight="bold" font-family="sans-serif" fill="#2b2b2b">C</text>
+      <circle cx="212" cy="420" r="13" fill="#E8552F"/>
+      <circle cx="212" cy="420" r="5.5" fill="#fff"/>
+    </svg>
+  </div>
+</div>
+
+<div class="wrap">
+  <aside class="toc" id="toc">
+    <p class="toc-title">目录</p>
+    <a href="#start"><span>00</span>30 秒上手</a>
+    <a href="#know"><span>01</span>它到底是什么</a>
+    <a href="#setup"><span>02</span>开机 8 件事</a>
+    <a href="#screen"><span>03</span>屏幕四个方向</a>
+    <a href="#keys"><span>04</span>摇杆和按键</a>
+    <a href="#settings"><span>05</span>一次设好</a>
+    <a href="#presets" class="sub"><span>5.1</span>存成模板</a>
+    <a href="#scenes"><span>06</span>六大主场景</a>
+    <a href="#extras"><span>07</span>九个加分场景</a>
+    <a href="#update"><span>08</span>固件新玩法</a>
+    <a href="#export"><span>09</span>导出与剪辑</a>
+    <a href="#safety"><span>10</span>千万别做</a>
+    <a href="#faq"><span>11</span>出问题先看</a>
+    <a href="#cheatsheet"><span>A</span>速查卡</a>
+    <a href="#plan"><span>B</span>7 天练习</a>
+  </aside>
+
+  <main>
+    <details class="mobile-toc" style="margin-bottom:18px">
+      <summary>目录 · 跳到任意一节</summary>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px;font-size:14px">
+        <a href="#start" style="border:0">30 秒上手</a><a href="#know" style="border:0">它是什么</a>
+        <a href="#setup" style="border:0">开机 8 件事</a><a href="#screen" style="border:0">屏幕手势</a>
+        <a href="#keys" style="border:0">摇杆按键</a><a href="#settings" style="border:0">一次设好</a><a href="#presets" style="border:0">存成模板</a>
+        <a href="#scenes" style="border:0">六大场景</a><a href="#extras" style="border:0">加分场景</a>
+        <a href="#update" style="border:0">固件新玩法</a><a href="#export" style="border:0">导出剪辑</a>
+        <a href="#safety" style="border:0">千万别做</a><a href="#faq" style="border:0">出问题</a>
+        <a href="#cheatsheet" style="border:0">速查卡</a><a href="#plan" style="border:0">7 天练习</a>
+      </div>
+    </details>
+
+    <!-- 00 -->
+    <section id="start">
+      <div class="sec-head">
+        <div class="sec-num">00</div>
+        <div>
+          <h2>30 秒上手</h2>
+          <div class="sub">只记 3 个动作，先拍出第一条视频</div>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step"><div class="n">01</div><h3>转屏幕 = 开机</h3><p>顺时针把屏幕转开，云台会自己伸出来。关机就转回去，或者按电源键。</p></div>
+        <div class="step"><div class="n">02</div><h3>红点 = 开始录</h3><p>点一下红色圆点开始，再点一下停。不用长按，也不用进菜单。</p></div>
+        <div class="step"><div class="n">03</div><h3>右滑 = 看相册</h3><p>拍完在屏幕上向右滑，检查、删掉废片。左滑才调参数，别点错。</p></div>
+      </div>
+
+      <div class="tip" style="margin-top:18px">
+        <b>第三条铁律：手永远不要掰镜头。</b>它自己会转。你用力掰会烧电机，维修要好几百上千。
+      </div>
+
+      <h3 style="margin:26px 0 10px;font-size:18px">学习路线（不用一次学完）</h3>
+      <div class="grid g4">
+        <div class="spec"><div class="k">第 1 步 · 10 分钟</div><div class="v">开机能录</div><div class="d">第 2、3、4 节，把机器用起来</div></div>
+        <div class="spec"><div class="k">第 2 步 · 第 1 天</div><div class="v">拍人拍景</div><div class="d">第 6 节，挑一个场景照着做</div></div>
+        <div class="spec"><div class="k">第 3 步 · 第 1 周</div><div class="v">会加花样</div><div class="d">加分场景、慢动作、运镜</div></div>
+        <div class="spec"><div class="k">第 4 步 · 第 1 条片</div><div class="v">剪出来发</div><div class="d">第 9 节，剪 30 秒配音乐</div></div>
+      </div>
+    </section>
+
+    <!-- 01 -->
+    <section id="know">
+      <div class="sec-head">
+        <div class="sec-num">01</div>
+        <div>
+          <h2>它到底是什么</h2>
+          <div class="sub">一句话：镜头长在一根会自己稳住的小云台上</div>
+        </div>
+      </div>
+      <p class="lead">Pocket 4 的云台会抵消你手的抖动，所以你边走边拍，画面也是稳的——这是它和手机最大的区别。</p>
+
+      <figure>
+        <svg viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg" aria-label="机身部件示意图">
+          <rect x="120" y="150" width="200" height="360" rx="34" fill="#F8F1ED" stroke="#2b2b2b" stroke-width="3"/>
+          <rect x="200" y="108" width="26" height="60" rx="8" fill="#D9CCC6" stroke="#2b2b2b" stroke-width="2.4"/>
+          <rect x="150" y="46" width="130" height="72" rx="18" fill="#EFE4DF" stroke="#2b2b2b" stroke-width="3"/>
+          <circle cx="215" cy="82" r="22" class="ink"/>
+          <circle cx="215" cy="82" r="12" fill="#5B6B7A"/>
+          <circle cx="209" cy="76" r="4" fill="#CFE3F5"/>
+          <rect x="145" y="215" width="150" height="185" rx="10" fill="#1F1F1F"/>
+          <text x="220" y="315" text-anchor="middle" class="tiny" font-size="17">屏幕</text>
+          <circle cx="170" cy="448" r="26" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+          <circle cx="170" cy="448" r="11" class="ink"/>
+          <circle cx="252" cy="435" r="17" fill="#FFF2ED" stroke="#2b2b2b" stroke-width="2.6"/>
+          <text x="252" y="442" text-anchor="middle" font-size="17" font-weight="bold" fill="#2b2b2b">C</text>
+          <circle cx="252" cy="482" r="17" class="coral"/>
+          <circle cx="252" cy="482" r="7" fill="#fff"/>
+          <path class="lead" d="M215 82 L470 82"/>
+          <path class="lead" d="M295 300 L470 300"/>
+          <path class="lead" d="M196 448 L470 392"/>
+          <path class="lead" d="M269 435 L470 458"/>
+          <path class="lead" d="M269 482 L470 520"/>
+          <text x="486" y="88" class="lbl" font-weight="bold">镜头 + 三轴云台</text>
+          <text x="486" y="112" class="sub">会自己转，别用手掰</text>
+          <text x="486" y="306" class="lbl" font-weight="bold">2 英寸旋转屏</text>
+          <text x="486" y="330" class="sub">顺时针转 = 开机</text>
+          <text x="486" y="398" class="lbl" font-weight="bold">摇杆</text>
+          <text x="486" y="422" class="sub">推 = 转镜头，双击 = 回正</text>
+          <text x="486" y="464" class="lbl" font-weight="bold">C 键</text>
+          <text x="486" y="488" class="sub">长按 = 自定义功能</text>
+          <text x="486" y="526" class="lbl" font-weight="bold">录制键</text>
+          <text x="486" y="550" class="sub">红点 = 开始 / 停止</text>
+          <text x="120" y="546" class="sub">示意图，细节以真机为准</text>
+        </svg>
+        <figcaption>机身示意图：镜头会自己转，别用手掰。</figcaption>
+      </figure>
+
+      <div class="grid g4">
+        <div class="spec"><div class="k">传感器</div><div class="v">1 英寸</div><div class="d">底大，晚上拍也比手机干净</div></div>
+        <div class="spec"><div class="k">镜头</div><div class="v">20mm · f/2.0</div><div class="d">广角，适合人和景一起；凑近拍半身</div></div>
+        <div class="spec"><div class="k">变焦</div><div class="v">2× 无损</div><div class="d">点一下 2×，人像更好看，画质几乎不降</div></div>
+        <div class="spec"><div class="k">慢动作</div><div class="v">4K/240</div><div class="d">一滴水能拉成 8 秒</div></div>
+        <div class="spec"><div class="k">照片</div><div class="v">3700 万像素</div><div class="d">放大也清楚，够你裁</div></div>
+        <div class="spec"><div class="k">存储</div><div class="v">107GB + 卡槽</div><div class="d">不插卡也能拍，建议插一张</div></div>
+        <div class="spec"><div class="k">屏幕</div><div class="v">2 英寸 · 1000 尼特</div><div class="d">大太阳下也看得清</div></div>
+        <div class="spec"><div class="k">重量 / 续航</div><div class="v">190g · 约 4 小时</div><div class="d">实际拍 2 小时左右；不防水</div></div>
+      </div>
+
+      <div class="tip" style="margin-top:16px">
+        还有一个型号叫 <b>Pocket 4P</b>：多一颗 3 倍长焦、变焦最高 18×、带「舞台 / 日落」预设。本页里出现 <b>🟣</b> 就是 4P 专属，普通版跳过即可。
+      </div>
+    </section>
+
+    <!-- 02 -->
+    <section id="setup">
+      <div class="sec-head">
+        <div class="sec-num">02</div>
+        <div>
+          <h2>第一次开机：10 分钟做完 8 件事</h2>
+          <div class="sub">点一下就能勾掉，进度会存在你的浏览器里</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px">
+          <div class="label">开机清单</div>
+          <div class="note"><b id="setup-count" style="color:var(--green)">0/8</b> 已完成</div>
+        </div>
+        <div class="bar"><i id="setup-bar"></i></div>
+
+        <div class="checklist" data-group="setup">
+          <label class="check"><input type="checkbox"><span class="box"></span><span class="txt"><span class="t">1 · 充满电</span><span class="d">原装线 + 普通充电头，充到 100%。第一次更新固件很耗电。</span></span></label>
+          <label class="check"><input type="checkbox"><span class="box"></span><span class="txt"><span class="t">2 · 撕膜、装挂绳</span><span class="d">屏幕膜撕掉；挂绳穿好。防摔，真的有用。</span></span></label>
+          <label class="check"><input type="checkbox"><span class="box"></span><span class="txt"><span class="t">3 · 转屏开机</span><span class="d">顺时针转屏幕，云台会自己伸出来。别用手把镜头拉出来。</span></span></label>
+          <label class="check"><input type="checkbox"><span class="box"></span><span class="txt"><span class="t">4 · 连手机</span><span class="d">下载 DJI Mimo → 开机 → 按提示连 Wi-Fi。激活、更新、传片都靠它。</span></span></label>
+          <label class="check"><input type="checkbox"><span class="box"></span><span class="txt"><span class="t">5 · 更新固件</span><span class="d">Mimo 首页弹更新就点，中途别断电。2026 年 8 / 9 月两次更新加了不少新功能。</span></span></label>
+          <label class="check"><input type="checkbox"><span class="box"></span><span class="txt"><span class="t">6 · 设成 4K/30</span><span class="d">屏幕上滑 → 分辨率 4K、帧率 30。最通用，文件也不至于爆炸。</span></span></label>
+          <label class="check"><input type="checkbox"><span class="box"></span><span class="txt"><span class="t">7 · 开网格 + 水平仪</span><span class="d">下滑 → 显示 → 网格线、水平仪都开。新手最容易拍歪，开了就不会。</span></span></label>
+          <label class="check"><input type="checkbox"><span class="box"></span><span class="txt"><span class="t">8 · 校准云台</span><span class="d">下滑 → 云台设置 → 自动校准，平放桌面 30 秒。运输途中可能偏。</span></span></label>
+        </div>
+      </div>
+
+      <div class="tip" style="margin-top:14px"><b>顺手关一个：</b>设置 → 声音 → 触摸音、快门音全关。不然拍 vlog 会录进「滴滴」声。</div>
+    </section>
+
+    <!-- 03 -->
+    <section id="screen">
+      <div class="sec-head">
+        <div class="sec-num">03</div>
+        <div>
+          <h2>屏幕四个方向，就是全部菜单</h2>
+          <div class="sub">记住这张图，你已经会用 80%</div>
+        </div>
+      </div>
+
+      <figure>
+        <svg viewBox="0 0 820 520" xmlns="http://www.w3.org/2000/svg" aria-label="屏幕四向手势">
+          <rect x="250" y="90" width="300" height="310" rx="16" fill="#1F1F1F"/>
+          <text x="400" y="255" text-anchor="middle" font-size="18" fill="#7d7d7d">取景画面</text>
+          <path class="arrow" d="M400 88 L400 46"/>
+          <polygon points="400,28 388,50 412,50" fill="#E8552F"/>
+          <text x="414" y="36" class="lbl" font-weight="bold">上滑</text>
+          <text x="414" y="60" class="sub">分辨率 / 帧率 / 慢动作</text>
+          <path class="arrow" d="M400 402 L400 444"/>
+          <polygon points="400,462 388,440 412,440" fill="#E8552F"/>
+          <text x="414" y="470" class="lbl" font-weight="bold">下滑</text>
+          <text x="414" y="494" class="sub">设置：网格 / 云台 / 声音</text>
+          <path class="arrow" d="M248 245 L206 245"/>
+          <polygon points="188,245 210,233 210,257" fill="#E8552F"/>
+          <text x="180" y="238" text-anchor="end" class="lbl" font-weight="bold">左滑</text>
+          <text x="180" y="262" text-anchor="end" class="sub">参数：EV / 白平衡</text>
+          <path class="arrow" d="M552 245 L594 245"/>
+          <polygon points="612,245 590,233 590,257" fill="#E8552F"/>
+          <text x="620" y="238" class="lbl" font-weight="bold">右滑</text>
+          <text x="620" y="262" class="sub">相册：回看 / 删除</text>
+        </svg>
+        <figcaption>手指在屏幕上滑，不用满机器找按钮。</figcaption>
+      </figure>
+
+      <div class="grid g2">
+        <div class="card" style="padding:18px"><div class="label">↓ 下滑</div><p style="margin:4px 0 0">设置：分辨率、网格、云台、声音…… 第一次设置时用。</p></div>
+        <div class="card" style="padding:18px"><div class="label">↑ 上滑</div><p style="margin:4px 0 0">分辨率 / 帧率 / 慢动作。换拍摄规格时用。</p></div>
+        <div class="card" style="padding:18px"><div class="label">→ 右滑</div><p style="margin:4px 0 0">相册。拍完检查、删掉废片。</p></div>
+        <div class="card" style="padding:18px"><div class="label">← 左滑</div><p style="margin:4px 0 0">参数：EV、快门、ISO、白平衡。想调亮暗、调颜色时用。</p></div>
+      </div>
+
+      <div class="tip" style="margin-top:16px">
+        左滑后点 <b>PRO</b> 才会出现快门、ISO。新手只用得着两个：<b>EV（曝光补偿）</b>——太暗就 +、太亮就 −；<b>WB（白平衡）</b>——数字越小越冷，拍人想白一点往 4800K 调。其他全交给自动。
+      </div>
+    </section>
+
+    <!-- 04 -->
+    <section id="keys">
+      <div class="sec-head">
+        <div class="sec-num">04</div>
+        <div>
+          <h2>摇杆和按键：手指记住这几下</h2>
+          <div class="sub">拍歪了双击摇杆，想自拍三击摇杆</div>
+        </div>
+      </div>
+
+      <div class="grid g2">
+        <div class="spec"><div class="k">推摇杆</div><div class="v">镜头上下左右转</div><div class="d">屏幕右侧出现滑块时，摇杆变成放大 / 缩小</div></div>
+        <div class="spec"><div class="k">双击摇杆</div><div class="v">镜头立刻回正</div><div class="d">拍歪了一秒救回来</div></div>
+        <div class="spec"><div class="k">三击摇杆</div><div class="v">镜头翻转</div><div class="d">变成自拍视角</div></div>
+        <div class="spec"><div class="k">单击 / 双击 +</div><div class="v">2× / 4×</div><div class="d">2 倍无损；4 倍是数码变焦，发社交够用</div></div>
+        <div class="spec"><div class="k">长按 C 键</div><div class="v">自定义功能</div><div class="d">建议设成「一键 2 倍」或「一键翻转」</div></div>
+        <div class="spec"><div class="k">三击 C 键</div><div class="v">锁定镜头方向</div><div class="d">走路时画面不会乱飘</div></div>
+      </div>
+    </section>
+
+    <!-- 05 -->
+    <section id="settings">
+      <div class="sec-head">
+        <div class="sec-num">05</div>
+        <div>
+          <h2>一次设好，以后不用管</h2>
+          <div class="sub">推荐「傻瓜档」：8 项基础设置 + 5 个模板，调一次管很久</div>
+        </div>
+      </div>
+
+      <p class="swipe">← 左右滑动看全表 →</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>项目</th><th>推荐</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td><b>分辨率 / 帧率</b></td><td>4K / 30</td><td>日常万能；有跑跳动作换 4K/60</td></tr>
+            <tr><td><b>色彩</b></td><td>普通 10-bit</td><td>或「胶片影调」；新手别碰 D-Log</td></tr>
+            <tr><td><b>胶片影调</b></td><td>清新 30% / 暖调 30%</td><td>直出就有氛围，可现场切</td></tr>
+            <tr><td><b>白平衡</b></td><td>自动（AWB）</td><td>拍人再手动 4800–5000K</td></tr>
+            <tr><td><b>防抖</b></td><td>RockSteady 开</td><td>走路、骑车都稳</td></tr>
+            <tr><td><b>美颜</b></td><td>关（或最低档）</td><td>后期加更自然，直出容易假</td></tr>
+            <tr><td><b>对焦</b></td><td>连续自动对焦</td><td>人动它跟着对</td></tr>
+            <tr><td><b>自动低功耗</b></td><td>开</td><td>1 分钟不操作自动休眠，省电</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top:10px">存储优先选 SD 卡（V30 以上），4K 才不卡。</p>
+
+      <div class="card" style="margin-top:18px" id="presets">
+        <div class="label">05.1 · 模板</div>
+        <h3 style="font-size:21px;margin:6px 0 8px">怎么保存预设场景（C1–C5）</h3>
+        <p style="margin:0 0 2px">Pocket 4 有 <b>5 个自定义预设位（C1–C5）</b>。每个槽记住一整套参数：分辨率/帧率、色彩、胶片影调、白平衡、EV、锐度、去噪。拍之前点一下槽位，整套参数跟着走。</p>
+
+        <div class="steps" style="margin:16px 0 4px">
+          <div class="step" style="box-shadow:none"><div class="n">01</div><h3>左滑 → 点 C1</h3><p>进入参数页（PRO），选一个空槽。点的是槽位本身。</p></div>
+          <div class="step" style="box-shadow:none"><div class="n">02</div><h3>调好这一套</h3><p>色彩、胶片影调、白平衡、EV、纹理 / 去噪，按这个场景调到位。</p></div>
+          <div class="step" style="box-shadow:none"><div class="n">03</div><h3>下滑屏幕保存</h3><p>看到「保存」就点，起个 2–4 个字的名字，比如「人像」。</p></div>
+        </div>
+
+        <div class="tip" style="margin:6px 0 2px"><b>两个细节：</b>① 保存要在 <b>PRO 参数页</b>里完成，普通拍摄页下滑只会打开设置；② 名字别太长，屏幕上显示不全。</div>
+
+        <h4 style="font-size:16px;margin:22px 0 6px">存哪 5 个（推荐分配）</h4>
+        <p class="swipe">← 左右滑动看全表 →</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>槽</th><th>名字</th><th>存什么</th><th>用在哪</th></tr></thead>
+            <tbody>
+              <tr><td><b>C1</b></td><td>人像</td><td>4K/30 · WB 4800–5000K · EV +0.3 · 纹理 −1 · 去噪 +1</td><td>半身、自拍</td></tr>
+              <tr><td><b>C2</b></td><td>人+景</td><td>4K/30 · WB 自动 · EV 0 · 清新 30%</td><td>旅行照</td></tr>
+              <tr><td><b>C3</b></td><td>风景</td><td>4K/30 · WB 5600K · EV −0.3 · 清新 30%</td><td>山、海、日落</td></tr>
+              <tr><td><b>C4</b></td><td>Vlog</td><td>4K/30 · 1× · 3D 降噪 + 人声增强 · EV 0</td><td>口播、边走拍</td></tr>
+              <tr><td><b>C5</b></td><td>夜景</td><td>4K/30 · WB 3800–4300K · EV −0.3 · ISO ≤1600</td><td>夜路、演唱会</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4 style="font-size:16px;margin:22px 0 6px">搭好这 5 个槽</h4>
+        <div style="display:flex;justify-content:space-between;align-items:baseline">
+          <div class="label">建成进度</div>
+          <div class="note"><b id="presets-count" style="color:var(--green)">0/5</b> 已完成</div>
+        </div>
+        <div class="bar"><i id="presets-bar"></i></div>
+
+        <div class="checklist" data-group="presets">
+          <label class="check"><input type="checkbox"><span class="box"></span><span class="txt"><span class="t">C1 · 人像</span><span class="d">4K/30 · WB 4800–5000K · EV +0.3 · 纹理 −1 · 去噪 +1 · 美颜关</span></span></label>
+          <label class="check"><input type="checkbox"><span class="box"></span><span class="txt"><span class="t">C2 · 人+景</span><span class="d">4K/30 · WB 自动 · EV 0 · 胶片影调 清新 30%</span></span></label>
+          <label class="check"><input type="checkbox"><span class="box"></span><span class="txt"><span class="t">C3 · 风景</span><span class="d">4K/30 · WB 5600K · EV −0.3 · 胶片影调 清新 30%</span></span></label>
+          <label class="check"><input type="checkbox"><span class="box"></span><span class="txt"><span class="t">C4 · Vlog</span><span class="d">4K/30 · 1× · 3D 防风降噪 + 人声增强 · EV 0</span></span></label>
+          <label class="check"><input type="checkbox"><span class="box"></span><span class="txt"><span class="t">C5 · 夜景</span><span class="d">4K/30 · WB 3800–4300K · EV −0.3 · ISO 上限 1600</span></span></label>
+        </div>
+
+        <h4 style="font-size:16px;margin:22px 0 6px">保存后自检 3 秒</h4>
+        <ul style="margin:0 0 4px">
+          <li>切到 C1，拍 5 秒，回看参数还在不在。</li>
+          <li>关机再开，再切一次——模板会持久保存。</li>
+          <li>更新固件后补存一遍，官方提示照片设置可能被重置。</li>
+        </ul>
+
+        <details style="margin-top:14px"><summary>保存了，切过去却没变化？</summary><p>先确认是不是存在了别的槽（槽位亮起的那个才是当前）；再确认是在 PRO 参数页里保存的；最后检查固件更新后是否被重置。</p></details>
+        <details><summary>能存 6 个以上吗？</summary><p>不能，固定 5 个。低频场景（烟花、雪景）用最接近的模板，现场只改 EV 和白平衡，两下就够。🟣 4P 另有官方「舞台 / 日落」预设。</p></details>
+
+        <p class="note" style="margin-top:12px">模板管「风格」，不管「今天太阳多大」——切到 C1–C5 后 <b>EV 仍要按现场光线微调</b>。日落把 C3 的 EV 压到 −0.7；慢动作是拍摄模式，不是预设，切到 4K/120 后沿用 C1 的白平衡即可。</p>
+      </div>
+    </section>
+
+    <!-- 06 -->
+    <section id="scenes">
+      <div class="sec-head">
+        <div class="sec-num">06</div>
+        <div>
+          <h2>六大主场景</h2>
+          <div class="sub">每个都是：怎么站 → 怎么设 → 怎么做 → 一句口诀</div>
+        </div>
+      </div>
+
+      <div class="grid g2">
+
+        <!-- 6.1 -->
+        <article class="scene" id="s1">
+          <div class="scene-head"><div class="scene-ico">🙂</div><div><h3>人像（半身 / 特写）</h3><p class="goal">脸干净、皮肤透、眼睛有光</p></div></div>
+          <ul>
+            <li><b>光</b>：脸朝着光（窗、太阳、路灯），侧对光 45° 最好看，别背光</li>
+            <li><b>机位</b>：胸口到眼睛的高度，稍微仰一点点</li>
+            <li><b>距离</b>：0.6–1.2 米，点 2×，比例更舒服</li>
+            <li><b>构图</b>：人放左 1/3 或右 1/3，头顶留一点空</li>
+          </ul>
+          <div class="pill-row">
+            <span class="pill">4K/30</span><span class="pill">WB 4800–5000K</span><span class="pill">EV +0.3</span><span class="pill">纹理 −1</span><span class="pill">去噪 +1</span><span class="pill">美颜关</span>
+            <button class="copy" data-copy="人像：4K/30 · WB 4800–5000K · EV +0.3 · 纹理 −1 · 去噪 +1 · 美颜关">复制</button>
+          </div>
+          <div class="quote">光在脸上，人在线上，镜头略低。</div>
+          <div class="warn"><b>翻车：</b>背光 → 脸黑；离太近（&lt; 0.2 米）→ 对不上焦；正午顶光 → 眼窝有阴影，往阴影里退两步。</div>
+        </article>
+
+        <!-- 6.2 -->
+        <article class="scene" id="s2">
+          <div class="scene-head"><div class="scene-ico">🧍</div><div><h3>人像 + 背景（旅行照）</h3><p class="goal">人好看，背景也看得出「这是哪儿」</p></div></div>
+          <ul>
+            <li><b>拉开距离</b>：人离背景 3–5 米，你离人 1 米，开 2×</li>
+            <li><b>找线条</b>：马路、栏杆、走廊、海岸线，指向人</li>
+            <li><b>找框</b>：门、窗、树枝，把人框在中间</li>
+            <li><b>低机位拉腿</b>：蹲下，1×，脚贴画面底边</li>
+          </ul>
+          <div class="pill-row">
+            <span class="pill">4K/30</span><span class="pill">EV 0</span><span class="pill">WB 自动</span><span class="pill">胶片影调 清新 30%</span>
+            <button class="copy" data-copy="人像+背景：4K/30 · EV 0 · WB 自动 · 胶片影调 清新 30%">复制</button>
+          </div>
+          <div class="quote">人往前站，背景往后放，2 倍压一压。</div>
+          <div class="warn"><b>翻车：</b>人和背景贴太近 → 像证件照；背景太乱 → 左右挪两步，找干净的一面墙。</div>
+        </article>
+
+        <!-- 6.3 -->
+        <article class="scene" id="s3">
+          <div class="scene-head"><div class="scene-ico">🏞️</div><div><h3>纯风景（山、海、城市、天空）</h3><p class="goal">稳、平、有层次</p></div></div>
+          <ul>
+            <li><b>先对平</b>：开水平仪，地平线别歪，这是风景照的生死线</li>
+            <li><b>三分法</b>：天好看天占 2/3；地好看地占 2/3</li>
+            <li><b>找前景</b>：石头、花、栏杆、草，放画面下方</li>
+            <li><b>动起来</b>：站定，从左到右慢慢平移 3 秒</li>
+          </ul>
+          <div class="pill-row">
+            <span class="pill">4K/30</span><span class="pill">WB 5600K</span><span class="pill">EV −0.3</span><span class="pill">清新 30%</span>
+            <button class="copy" data-copy="纯风景：4K/30 · WB 5600K · EV −0.3 · 胶片影调 清新 30%；日落 EV −0.7">复制</button>
+          </div>
+          <div class="quote">先找前景，再摆地平线，最后慢慢移。</div>
+          <div class="warn"><b>翻车：</b>地平线歪、画面空、太阳直怼镜头（会伤传感器，别长时间对着）。日落提前 20 分钟到，EV 再 −0.7。</div>
+        </article>
+
+        <!-- 6.4 -->
+        <article class="scene" id="s4">
+          <div class="scene-head"><div class="scene-ico">🎙️</div><div><h3>人物 Vlog（自拍口播）</h3><p class="goal">像跟朋友视频，但更稳更好看</p></div></div>
+          <ul>
+            <li><b>翻转</b>：三击摇杆，或点屏幕右下角</li>
+            <li><b>手位</b>：手臂伸直，镜头略低于眼睛，显脸小</li>
+            <li><b>看哪里</b>：看镜头，不是看屏幕</li>
+            <li><b>距离</b>：40–60 厘米，1×，别开广角怼脸</li>
+            <li><b>走路</b>：膝盖微屈、小步走</li>
+            <li><b>分段拍</b>：一段 5–10 秒，说一句就停</li>
+          </ul>
+          <div class="pill-row">
+            <span class="pill">4K/30</span><span class="pill">1×</span><span class="pill">3D 降噪 + 人声增强</span><span class="pill">AF-C</span>
+            <button class="copy" data-copy="人物Vlog：4K/30 · 1× · 3D 防风降噪 + 人声增强 · 连续自动对焦">复制</button>
+          </div>
+          <div class="quote">手伸直，眼看镜头，走小步。</div>
+          <div class="warn"><b>翻车：</b>边走边大幅度转手 → 画面晕；风口说话 → 全是呼呼声；一段拍 3 分钟 → 后期根本不想剪。</div>
+        </article>
+
+        <!-- 6.5 -->
+        <article class="scene" id="s5">
+          <div class="scene-head"><div class="scene-ico">🌿</div><div><h3>自然风光 Vlog（旅拍）</h3><p class="goal">让别人看完想出门</p></div></div>
+          <ul>
+            <li><b>五招运镜</b>（一镜只做一个动作）：推＝向前走近｜拉＝往后退｜摇＝站定左右扫｜移＝侧着走｜跟＝跟在人背后</li>
+            <li><b>低机位</b>：蹲下、贴地前进，草和石头从镜头边擦过</li>
+            <li><b>遮挡转场</b>：树、门、墙、人的背擦过镜头</li>
+            <li><b>延时</b>：放稳，拍云、日落、车流，10 分钟起步</li>
+          </ul>
+          <div class="pill-row">
+            <span class="pill">4K/30</span><span class="pill">WB 5600K</span><span class="pill">EV −0.3</span><span class="pill">走慢一点</span>
+            <button class="copy" data-copy="风光Vlog：4K/30 · WB 5600K · EV −0.3 · 一镜一个动作">复制</button>
+          </div>
+          <div class="quote">一镜一个动作，慢比快高级。</div>
+          <div class="warn"><b>翻车：</b>边走边乱晃、一镜里又推又摇、镜头里全是路人。</div>
+        </article>
+
+        <!-- 6.6 -->
+        <article class="scene" id="s6">
+          <div class="scene-head"><div class="scene-ico">🎬</div><div><h3>人物 + 风景 + 慢动作</h3><p class="goal">把 1 秒的瞬间拉成 8 秒的电影感</p></div></div>
+          <ul>
+            <li><b>先设</b>：上滑 → 慢动作 → 4K/120（4 倍慢）或 4K/240（8 倍慢）</li>
+            <li><b>要光</b>：慢动作特别吃光，在亮的地方拍</li>
+            <li><b>提前录</b>：动作开始前 1 秒就按录制</li>
+            <li><b>动作要大</b>：跳起、转身回眸、甩头发、踩水花、撒落叶</li>
+            <li><b>没有声音</b>：后期配音乐</li>
+          </ul>
+          <div class="pill-row">
+            <span class="pill">4K/120</span><span class="pill">快门自动</span><span class="pill">WB 5600K</span><span class="pill">EV 0</span>
+            <button class="copy" data-copy="慢动作：4K/120（4倍慢）或 4K/240（8倍慢）· 快门自动 · WB 5600K · EV 0">复制</button>
+          </div>
+          <div class="quote">亮处拍、提前录、动作大。</div>
+          <div class="warn"><b>翻车：</b>树荫下拍慢动作 → 又暗又糊；动作太小 → 慢放也看不出什么。</div>
+        </article>
+      </div>
+
+      <figure style="margin-top:18px">
+        <svg viewBox="0 0 900 470" xmlns="http://www.w3.org/2000/svg" aria-label="三分法与人景距离">
+          <rect x="40" y="90" width="330" height="250" fill="#FBF7F4" stroke="#2b2b2b" stroke-width="2.5"/>
+          <line class="grid" x1="150" y1="90" x2="150" y2="340"/>
+          <line class="grid" x1="260" y1="90" x2="260" y2="340"/>
+          <line class="grid" x1="40" y1="173" x2="370" y2="173"/>
+          <line class="grid" x1="40" y1="257" x2="370" y2="257"/>
+          <circle cx="260" cy="185" r="17" fill="#2b2b2b"/>
+          <path d="M260 205 C244 214 240 240 240 258 L240 300 L280 300 L280 258 C280 240 276 214 260 205 Z" fill="#2b2b2b"/>
+          <text x="40" y="62" class="lbl" font-weight="bold">① 三分法：人站在线上</text>
+          <text x="40" y="368" class="sub">人放左 1/3 或右 1/3，别站正中间</text>
+          <text x="40" y="392" class="sub">地平线放上 1/3（天多）或下 1/3（地多）</text>
+          <text x="470" y="62" class="lbl" font-weight="bold">② 人像 + 背景：拉开三层</text>
+          <rect x="800" y="150" width="14" height="210" class="bg"/>
+          <text x="760" y="140" class="sub" text-anchor="middle">背景</text>
+          <line x1="470" y1="360" x2="860" y2="360" stroke="#C9B8B0" stroke-width="2.5"/>
+          <rect x="486" y="312" width="46" height="48" rx="8" fill="#2b2b2b"/>
+          <rect x="500" y="292" width="18" height="22" fill="#2b2b2b"/>
+          <circle cx="509" cy="303" r="7" fill="#E8552F"/>
+          <circle cx="620" cy="238" r="18" fill="#2b2b2b"/>
+          <path d="M620 260 C604 270 600 300 600 322 L600 358 L640 358 L640 322 C640 300 636 270 620 260 Z" fill="#2b2b2b"/>
+          <path d="M534 384 L596 384" stroke="#E8552F" stroke-width="2" fill="none"/>
+          <path d="M534 378 L534 390 M596 378 L596 390" stroke="#E8552F" stroke-width="2"/>
+          <text x="565" y="410" text-anchor="middle" class="sub">约 1 米</text>
+          <path d="M648 384 L796 384" stroke="#E8552F" stroke-width="2" fill="none"/>
+          <path d="M648 378 L648 390 M796 378 M796 390" stroke="#E8552F" stroke-width="2"/>
+          <path d="M796 378 L796 390" stroke="#E8552F" stroke-width="2"/>
+          <text x="722" y="410" text-anchor="middle" class="sub">3–5 米</text>
+          <text x="470" y="440" class="sub">你靠近人、人远离背景，再开 2×，背景就「压」过来了</text>
+        </svg>
+        <figcaption>三分法，以及「人—你—背景」的距离关系。</figcaption>
+      </figure>
+    </section>
+
+    <!-- 07 -->
+    <section id="extras">
+      <div class="sec-head">
+        <div class="sec-num">07</div>
+        <div>
+          <h2>九个加分场景</h2>
+          <div class="sub">Pocket 4 特别擅长、随手拍就好看</div>
+        </div>
+      </div>
+
+      <div class="grid g3">
+        <div class="mini"><h4>🌃 城市夜景</h4><p>找车流、霓虹、湿地面反光；靠栏杆稳住。</p><span class="set">4K/30 · ISO ≤1600 · EV −0.3</span></div>
+        <div class="mini"><h4>🌅 日落逆光发丝</h4><p>人背对太阳，头发边缘会发光；点人脸测光。</p><span class="set">WB 5600K · EV −0.7</span></div>
+        <div class="mini"><h4>🌧️ 雨天车窗</h4><p>隔玻璃拍雨滴 + 虚化街灯，氛围感拉满。</p><span class="set">4K/30 · EV −0.3</span></div>
+        <div class="mini"><h4>🍜 美食探店</h4><p>45° 俯拍，靠窗坐，让光从侧面来。</p><span class="set">4K/30 · WB 4300K</span></div>
+        <div class="mini"><h4>🐕 宠物</h4><p>蹲到它眼睛高度，连拍 / 慢动作抓跑跳。</p><span class="set">4K/60 · 快门 1/120</span></div>
+        <div class="mini"><h4>🎤 演唱会 🟣</h4><p>4P 用 3× 长焦 + 最高 18× 数码变焦抓舞台。</p><span class="set">4K/30 · ISO 1600 · EV −0.3</span></div>
+        <div class="mini"><h4>🪞 镜子自拍</h4><p>找一面干净的镜子，人站斜后方，镜头对着镜子拍。</p><span class="set">4K/30 · 2×</span></div>
+        <div class="mini"><h4>📸 Live 实况</h4><p>开实况，拍完能选「封面帧」，表情不会崩。</p><span class="set">照片模式</span></div>
+        <div class="mini"><h4>✈️ 旅行转场</h4><p>遮挡转场、甩镜转场、同方向运动转场。</p><span class="set">4K/60 更好剪</span></div>
+      </div>
+    </section>
+
+    <!-- 08 -->
+    <section id="update">
+      <div class="sec-head">
+        <div class="sec-num">08</div>
+        <div>
+          <h2>2026 年更新后，多了这些新玩法</h2>
+          <div class="sub">8 月、9 月两轮固件；在 Mimo 里更新，电量 50% 以上，中途别断电</div>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="tl">
+          <div class="when">2026-08-19 · V01.03.1005</div>
+          <h4>会认人、会记模式</h4>
+          <ul>
+            <li><b>智能跟随 Frame Tracking</b>：画面出现黄框 → 按一下摇杆，镜头开始跟着人走</li>
+            <li>智能云台模式：记住上次模式；跟随时还能变焦</li>
+            <li>自动补光、自定义按键长按、竖屏虚拟自定义键</li>
+            <li>云服务：素材直接传 Google Drive / OneDrive / NAS</li>
+          </ul>
+        </div>
+        <div class="tl">
+          <div class="when">2026-09-17 · v01.03.14.04</div>
+          <h4>逆光更稳，运镜更顺</h4>
+          <ul>
+            <li><b>HDR 10-bit</b>：大太阳下拍人，脸不黑、天不白</li>
+            <li>照片 HDR 增强</li>
+            <li><b>慢动作也能拍 10-bit D-Log</b>（最高 4K/240）</li>
+            <li><b>45° 对角运镜</b>：摇杆直接走斜线</li>
+          </ul>
+        </div>
+        <div class="tl">
+          <div class="when">Pocket 4P · 双摄长焦版</div>
+          <h4>🟣 拍得更远，预设更省事</h4>
+          <ul>
+            <li>变焦 12× → <b>18×</b>，演唱会、看台、远处招牌</li>
+            <li>新增「舞台」「日落」预设，不用调参数</li>
+            <li>关机状态 USB 直接导素材；拍完自动进手机相册</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="margin:26px 0 10px;font-size:18px">现在就能用的 3 个</h3>
+      <div class="grid g3">
+        <div class="spec"><div class="k">拍滑板 / 宠物</div><div class="v">开智能跟随</div><div class="d">黄框出现时按一下摇杆，你只管走</div></div>
+        <div class="spec"><div class="k">拍楼梯 / 花丛</div><div class="v">45° 对角推</div><div class="d">摇杆斜着推，一次到位</div></div>
+        <div class="spec"><div class="k">逆光 / 海边 / 雪地</div><div class="v">开 HDR</div><div class="d">光比不大时可以关，画面更干净</div></div>
+      </div>
+
+      <div class="tip" style="margin-top:16px"><b>提醒：</b>更新后先备份你自定义的照片设置——官方说照片拍摄流程有改动，个别自定义项可能被重置。</div>
+    </section>
+
+    <!-- 09 -->
+    <section id="export">
+      <div class="sec-head">
+        <div class="sec-num">09</div>
+        <div>
+          <h2>拍完怎么到手机</h2>
+          <div class="sub">3 种方式，再剪 3 步</div>
+        </div>
+      </div>
+
+      <div class="grid g3">
+        <div class="spec"><div class="k">日常最快</div><div class="v">Mimo Wi-Fi</div><div class="d">相机开机 → Mimo → 连接 → 相册 → 下载原片</div></div>
+        <div class="spec"><div class="k">素材多</div><div class="v">USB-C 连电脑</div><div class="d">数据线直连，当 U 盘用</div></div>
+        <div class="spec"><div class="k">🟣 4P</div><div class="v">关机导素材</div><div class="d">关机状态插 USB，直接读卡，懒得开机</div></div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="label">剪辑 3 步（剪映 / CapCut 都行）</div>
+        <div class="steps" style="margin-top:10px">
+          <div class="step" style="box-shadow:none"><div class="n">01</div><h3>掐头去尾</h3><p>每段只留最好看的 3–5 秒</p></div>
+          <div class="step" style="box-shadow:none"><div class="n">02</div><h3>配音乐</h3><p>选节奏点，卡点剪</p></div>
+          <div class="step" style="box-shadow:none"><div class="n">03</div><h3>加字幕</h3><p>自动识别，改错别字</p></div>
+        </div>
+        <p class="note" style="margin-top:10px">导出选 1080p / 30fps 就够发小红书、抖音、朋友圈；想留档再导 4K。</p>
+      </div>
+    </section>
+
+    <!-- 10 -->
+    <section id="safety">
+      <div class="sec-head">
+        <div class="sec-num">10</div>
+        <div>
+          <h2>千万别做</h2>
+          <div class="sub">这些真的会把机器弄坏</div>
+        </div>
+      </div>
+
+      <div class="grid g2">
+        <div class="warn"><b>✕ 用手掰镜头、硬转云台</b><br>烧电机，维修要好几百上千</div>
+        <div class="warn"><b>✕ 手指挡住镜头</b><br>画面一半是肉色</div>
+        <div class="warn"><b>✕ 镜头长时间对着太阳 / 激光</b><br>烧传感器，不可逆</div>
+        <div class="warn"><b>✕ 下水、淋雨、海边不防护</b><br>不防水，进水就报废</div>
+        <div class="warn"><b>✕ 沙地、沙滩直接放地上</b><br>沙子进云台会卡死</div>
+        <div class="warn"><b>✕ 夏天放车里</b><br>超过 40°C 会罢工</div>
+        <div class="warn"><b>✕ 边充电边长时间拍</b><br>发热降频</div>
+        <div class="warn"><b>✓ 收纳</b><br>装保护壳时屏幕朝下，云台那面朝上，别压</div>
+      </div>
+    </section>
+
+    <!-- 11 -->
+    <section id="faq">
+      <div class="sec-head">
+        <div class="sec-num">11</div>
+        <div>
+          <h2>出问题了？先看这里</h2>
+          <div class="sub">点开对应症状</div>
+        </div>
+      </div>
+
+      <details><summary>画面歪 / 斜</summary><p>下滑 → 云台 → 自动校准，平放桌面 30 秒。</p></details>
+      <details><summary>画面糊</summary><p>先擦镜头；再看距离，别小于 0.2 米，太近对不上焦。</p></details>
+      <details><summary>太暗、噪点多</summary><p>靠近光源；EV 往 + 调；ISO 上限设 1600。</p></details>
+      <details><summary>录不了</summary><p>存储满了，或者卡太慢——换 V30 以上的卡。</p></details>
+      <details><summary>连不上手机</summary><p>开 Wi-Fi 和蓝牙，重启相机和 App；仍不行就重置连接。</p></details>
+      <details><summary>云台卡住不动</summary><p>关机重启；还不行就别硬掰，找售后。</p></details>
+      <details><summary>机身发烫</summary><p>正常，停几分钟再拍；夏天别在太阳下连续录太久。</p></details>
+      <details><summary>更新失败</summary><p>充满电、重启、确认 Wi-Fi 稳定后重试。</p></details>
+    </section>
+
+    <!-- A -->
+    <section id="cheatsheet">
+      <div class="sec-head">
+        <div class="sec-num">A</div>
+        <div>
+          <h2>一张纸速查卡</h2>
+          <div class="sub">出门前扫一眼，记不住参数就记「人亮、画面平、手别抖」</div>
+        </div>
+      </div>
+
+      <p class="swipe">← 左右滑动看全表 →</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>场景</th><th>分辨率</th><th>快门</th><th>ISO</th><th>白平衡</th><th>EV</th><th>一句话</th></tr></thead>
+          <tbody>
+            <tr><td><b>人像</b></td><td>4K/30</td><td>1/60</td><td>100</td><td>4800–5000K</td><td>+0.3</td><td>光在脸上</td></tr>
+            <tr><td><b>人像+背景</b></td><td>4K/30</td><td>1/60</td><td>100</td><td>自动</td><td>0</td><td>2 倍压背景</td></tr>
+            <tr><td><b>纯风景</b></td><td>4K/30</td><td>1/60</td><td>100</td><td>5600K</td><td>−0.3</td><td>前景 + 地平线</td></tr>
+            <tr><td><b>人物 Vlog</b></td><td>4K/30</td><td>1/60</td><td>自动</td><td>自动</td><td>0</td><td>看镜头、小步走</td></tr>
+            <tr><td><b>风光 Vlog</b></td><td>4K/30</td><td>1/60</td><td>100</td><td>5600K</td><td>−0.3</td><td>一镜一动作</td></tr>
+            <tr><td><b>慢动作</b></td><td>4K/120 或 240</td><td>自动</td><td>100–400</td><td>5600K</td><td>0</td><td>亮处、提前录</td></tr>
+            <tr><td><b>夜景</b></td><td>4K/30</td><td>1/60</td><td>≤1600</td><td>3800–4300K</td><td>−0.3</td><td>找反光、靠稳</td></tr>
+            <tr><td><b>日落</b></td><td>4K/30</td><td>1/60</td><td>100</td><td>5600K</td><td>−0.7</td><td>提前 20 分钟</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tip" style="margin-top:14px">参数是「通用参考值」，光线变了就微调——<b>没有一套参数能通吃所有场景</b>。</div>
+    </section>
+
+    <!-- B -->
+    <section id="plan">
+      <div class="sec-head">
+        <div class="sec-num">B</div>
+        <div>
+          <h2>7 天练习计划</h2>
+          <div class="sub">每天 10 分钟，勾掉一格就离成片近一步</div>
+        </div>
+      </div>
+
+      <div class="plan" data-group="plan">
+        <label class="day"><input type="checkbox"><span class="dn">DAY 1</span><span class="dt">熟悉机器<small>开机、录 10 段 5 秒、右滑回看、删掉废片</small></span><span class="box"></span></label>
+        <label class="day"><input type="checkbox"><span class="dn">DAY 2</span><span class="dt">人像<small>给家人 / 朋友拍 5 张半身，脸朝光</small></span><span class="box"></span></label>
+        <label class="day"><input type="checkbox"><span class="dn">DAY 3</span><span class="dt">人像 + 背景<small>找一处好看背景，用 2× 拍 5 张</small></span><span class="box"></span></label>
+        <label class="day"><input type="checkbox"><span class="dn">DAY 4</span><span class="dt">风景<small>拍 3 段「慢慢平移」，要求地平线水平</small></span><span class="box"></span></label>
+        <label class="day"><input type="checkbox"><span class="dn">DAY 5</span><span class="dt">自拍 Vlog<small>翻转镜头，说 30 秒「今天发生了什么」</small></span><span class="box"></span></label>
+        <label class="day"><input type="checkbox"><span class="dn">DAY 6</span><span class="dt">慢动作<small>拍 5 段 4K/120：跳跃、转身、水花</small></span><span class="box"></span></label>
+        <label class="day"><input type="checkbox"><span class="dn">DAY 7</span><span class="dt">成片<small>剪一条 30 秒，配音乐、加字幕，发出去</small></span><span class="box"></span></label>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer id="sources">
+  <div class="foot-in">
+    <div>
+      <h5>资料与版本</h5>
+      <p style="margin:0 0 10px">网页版 2026-12 · 面向零基础使用者。内容来自本机《DJI Pocket 4 拍摄手册》（2026-06）与小红书调研，固件信息经官方 / 媒体核对。</p>
+      <p style="margin:0 0 6px">📄 <a href="Pocket4_零基础操作手册.pdf">A5 打印版 PDF</a> · <a href="Pocket4_零基础操作手册.md">Markdown 源文件</a> · <a href="调研摘要_2026-12.md">调研摘要</a></p>
+      <p class="note" style="margin:0">参数为多位博主实拍总结，属通用参考值；实际拍摄请按现场光线微调。</p>
+    </div>
+    <div>
+      <h5>主要参考</h5>
+      <ul>
+        <li>小雨朵《pocket4 看这一篇就够了》</li>
+        <li>大厂刘饱饱《零基础保姆级教程》《4 &amp; 4P 对比》</li>
+        <li>疆疆来啦《必调的 20 个核心设置》</li>
+        <li>晚晚数码《全场景零废片参数》</li>
+        <li>王维 Wangwei《固件更新实测》</li>
+        <li>Newsshooter《Pocket 4 &amp; 4P Firmware Roundup》</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到顶部" title="回到顶部">↑</button>
+<div class="toast" id="toast">已复制</div>
+
+<script>
+(function(){
+  const $ = (s, r=document) => r.querySelector(s);
+  const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+
+  /* 阅读进度 */
+  const bar = $('#progress');
+  const onScroll = () => {
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  };
+  addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* 回到顶部 */
+  const toTop = $('#toTop');
+  addEventListener('scroll', () => {
+    toTop.classList.toggle('show', scrollY > 700);
+  }, {passive:true});
+  toTop.addEventListener('click', () => scrollTo({top:0, behavior:'smooth'}));
+
+  /* 目录高亮 */
+  const links = $$('#toc a');
+  const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+  const sections = $$('main section');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        links.forEach(a => a.classList.remove('active'));
+        const a = map.get(e.target.id);
+        if (a) a.classList.add('active');
+      });
+    }, {rootMargin: '-45% 0px -50% 0px'});
+    sections.forEach(s => io.observe(s));
+  }
+
+  /* 清单：勾选 + 进度 + 本地保存 */
+  function initGroup(group){
+    const wrap = document.querySelector('[data-group="'+group+'"]');
+    if (!wrap) return;
+    const boxes = $$('input[type=checkbox]', wrap);
+    const key = 'p4-' + group;
+    let saved = [];
+    try { saved = JSON.parse(localStorage.getItem(key) || '[]'); } catch(e) {}
+    boxes.forEach((b, i) => { if (saved.includes(i)) b.checked = true; });
+
+    const meta = {
+      setup:   { count: '#setup-count',   bar: '#setup-bar' },
+      presets: { count: '#presets-count', bar: '#presets-bar' }
+    }[group] || {};
+    const count = meta.count ? $(meta.count) : null;
+    const barEl = meta.bar ? $(meta.bar) : null;
+    function update(){
+      const done = boxes.filter(b => b.checked).length;
+      try { localStorage.setItem(key, JSON.stringify(boxes.map((b,i)=>b.checked?i:null).filter(v=>v!==null))); } catch(e) {}
+      if (count) {
+        count.textContent = done + '/' + boxes.length;
+        if (barEl) barEl.style.width = (done / boxes.length * 100) + '%';
+      }
+    }
+    boxes.forEach(b => b.addEventListener('change', update));
+    update();
+  }
+  initGroup('setup');
+  initGroup('presets');
+  initGroup('plan');
+
+  /* 复制参数 */
+  const toast = $('#toast');
+  let tid;
+  function showToast(msg){
+    toast.textContent = msg || '已复制';
+    toast.classList.add('show');
+    clearTimeout(tid);
+    tid = setTimeout(() => toast.classList.remove('show'), 1600);
+  }
+  $$('.copy').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const text = btn.getAttribute('data-copy') || '';
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('参数已复制');
+      } catch(e) {
+        const ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); showToast('参数已复制'); }
+        catch(_) { showToast('复制失败，请长按选择'); }
+        ta.remove();
+      }
+      btn.textContent = '已复制';
+      setTimeout(() => btn.textContent = '复制', 1500);
+    });
+  });
+})();
+</script>
+</body>
+</html>
